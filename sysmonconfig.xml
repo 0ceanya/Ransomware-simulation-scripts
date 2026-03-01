@@ -1,0 +1,26 @@
+<Sysmon schemaversion="4.90">
+  <EventFiltering>
+    
+    <RuleGroup name="Process Monitor" groupRelation="or">
+      <ProcessCreate onmatch="include">
+        <Image condition="end with">powershell.exe</Image>
+        <Image condition="end with">pwsh.exe</Image>
+        <Image condition="end with">cmd.exe</Image>
+      </ProcessCreate>
+    </RuleGroup>
+
+    <RuleGroup name="Ransomware Monitor" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="contains">\Documents\</TargetFilename>
+        <TargetFilename condition="contains">\Desktop\</TargetFilename>
+        <TargetFilename condition="contains">\DummyData\</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+    
+    <FileCreate onmatch="exclude">
+      <TargetFilename condition="end with">.tmp</TargetFilename>
+      <TargetFilename condition="end with">.temp</TargetFilename>
+    </FileCreate>
+
+  </EventFiltering>
+</Sysmon>
